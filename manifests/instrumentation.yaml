@@ -1,0 +1,11 @@
+apiVersion: monitor.azure.com/v1
+kind: Instrumentation
+metadata:
+  name: default # must be called default
+  namespace: contosoair
+spec:
+  settings:
+    autoInstrumentationPlatforms:
+      - NodeJs
+  destination: 
+    applicationInsightsConnectionString: "<replace with your Application Insights connection string>" # required

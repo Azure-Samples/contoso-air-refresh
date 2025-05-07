@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.azure.com/tls-cert-keyvault-managed: "true" 
+    kubernetes.azure.com/tls-cert-keyvault-uri: "<replace with your Key Vault Certificate URI>"
+  name: "contoso-air-ingress"
+  namespace: "contosoair"
+  labels:
+    app.kubernetes.io/name: contoso-air-ingress
+    app.kubernetes.io/part-of: contoso-air-project
+    kubernetes.azure.com/generator: draft
+spec:
+  ingressClassName: webapprouting.kubernetes.azure.com
+  rules:
+    - host: "<replace with your host name>"
+      http:
+        paths:
+          - backend:
+              service:
+                name: "contoso-air"
+                port:
+                  number: 3001
+            path: "/"
+            pathType: Prefix
+  tls:
+    - hosts:
+        - "<replace with your hostname>"
+      secretName: "keyvault-contoso-air"
