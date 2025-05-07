@@ -1,0 +1,24 @@
+{
+  "name": "contoso-air-backend",
+  "version": "1.0.0",
+  "description": "Backend server for contoso-air",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon --config nodemon.json"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.8.0",
+    "@azure/msal-node": "^2.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "morgan": "^1.10.0",
+    "node-fetch": "^3.3.2",
+    "prom-client": "^15.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

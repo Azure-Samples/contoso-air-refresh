@@ -1,0 +1,22 @@
+{
+  "name": "contoso-air",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build:frontend && npm run copy:frontend",
+    "start": "npm run start --prefix backend",
+    "build:frontend": "npm run build --prefix frontend",
+    "copy:frontend": "rimraf backend/public && cp -r frontend/dist backend/public/",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:all": "concurrently 'npm run dev:frontend' 'npm run dev:backend'"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.5"
+  }
+}
